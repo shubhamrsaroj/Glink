@@ -310,7 +310,14 @@ namespace gInk
 
 			// Update button visual
 			if (WhiteboardMode)
+			{
 				FormCollection.btWhiteboard.BackColor = System.Drawing.Color.FromArgb(220, 220, 255);
+				// CRITICAL: force pen mode so InkOverlay covers full screen
+				// and WS_EX_TRANSPARENT is removed — prevents clicks reaching desktop
+				int penToUse = (CurrentPen >= 0) ? CurrentPen : LastPen;
+				if (penToUse < 0) penToUse = 1;
+				FormCollection.SelectPen(penToUse);
+			}
 			else
 			{
 				FormCollection.btWhiteboard.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -360,6 +367,10 @@ namespace gInk
 			{
 				FormDisplay.Show();
 				FormDisplay.ToTopMostThrough();
+				// Force pen mode so InkOverlay covers full screen (no click-through)
+				int penToUse = (CurrentPen >= 0) ? CurrentPen : LastPen;
+				if (penToUse < 0) penToUse = 1;
+				FormCollection.SelectPen(penToUse);
 				UponAllDrawingUpdate = true;
 			}
 		}
@@ -492,6 +503,16 @@ namespace gInk
 			PenAttr[9].Color = Color.FromArgb(145, 70, 160);
 			PenAttr[9].Width = 500;
 			PenAttr[9].Transparency = 175;
+
+			// Enable smooth Bezier curves and anti-aliasing on all pens (Miro-like smoothness)
+			for (int i = 0; i < MaxPenCount; i++)
+			{
+				if (PenAttr[i] != null)
+				{
+					PenAttr[i].FitToCurve = true;
+					PenAttr[i].AntiAliased = true;
+				}
+			}
 		}
 
 		public void SetDefaultConfig()

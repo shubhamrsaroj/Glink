@@ -218,10 +218,8 @@ namespace gInk
 			btWhiteboard.Visible = true;
 			btWhiteboard.Left = cumulatedleft;
 			cumulatedleft += (int)(btWhiteboard.Width * 1.1);
-			// Capture screen to whiteboard button
-			btCaptureScreen.Visible = true;
-			btCaptureScreen.Left = cumulatedleft;
-			cumulatedleft += (int)(btCaptureScreen.Width * 1.1);
+			// Capture screen to whiteboard button - hidden
+			btCaptureScreen.Visible = false;
 			cumulatedleft += (int)(btStop.Width * 0.8);
 			btStop.Left = cumulatedleft;
 			gpButtons.Width = btStop.Right + (int)(btStop.Width * 0.5);
@@ -291,6 +289,7 @@ namespace gInk
 			IC.DefaultDrawingAttributes.Width = 80;
 			IC.DefaultDrawingAttributes.Transparency = 30;
 			IC.DefaultDrawingAttributes.AntiAliased = true;
+			IC.DefaultDrawingAttributes.FitToCurve = true;  // smooth Bezier curves (Miro-like)
 
 			cursorred = new System.Windows.Forms.Cursor(gInk.Properties.Resources.cursorred.Handle);
 			//IC.Cursor = cursorred;
